@@ -467,6 +467,199 @@ export interface AdminUser extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiAboutAbout extends Struct.SingleTypeSchema {
+  collectionName: 'abouts';
+  info: {
+    description: 'About page content - company story, mission, vision, team, differentiators';
+    displayName: 'About Page';
+    pluralName: 'abouts';
+    singularName: 'about';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    complianceBadges: Schema.Attribute.Component<
+      'shared.compliance-badge',
+      true
+    >;
+    complianceSubtitle: Schema.Attribute.Text;
+    complianceTitle: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    ctaButtonLink: Schema.Attribute.String;
+    ctaButtonText: Schema.Attribute.String;
+    ctaDescription: Schema.Attribute.Text;
+    ctaTitle: Schema.Attribute.String;
+    differentiators: Schema.Attribute.Component<
+      'shared.differentiator-card',
+      true
+    >;
+    differentiatorsSubtitle: Schema.Attribute.Text;
+    differentiatorsTitle: Schema.Attribute.String;
+    heroBackgroundImage: Schema.Attribute.Media<'images'>;
+    heroCtaLink: Schema.Attribute.String;
+    heroCtaText: Schema.Attribute.String;
+    heroSubtitle: Schema.Attribute.Text;
+    heroTitle: Schema.Attribute.String;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<'oneToMany', 'api::about.about'> &
+      Schema.Attribute.Private;
+    metaDescription: Schema.Attribute.Text;
+    metaTitle: Schema.Attribute.String;
+    missionVisionCards: Schema.Attribute.Component<
+      'shared.mission-vision-card',
+      true
+    >;
+    missionVisionSubtitle: Schema.Attribute.Text;
+    missionVisionTitle: Schema.Attribute.String;
+    publishedAt: Schema.Attribute.DateTime;
+    quoteText: Schema.Attribute.Text;
+    stats: Schema.Attribute.Component<'shared.stat', true>;
+    statsTitle: Schema.Attribute.String;
+    storyParagraph1: Schema.Attribute.Text;
+    storyParagraph2: Schema.Attribute.Text;
+    storyParagraph3: Schema.Attribute.Text;
+    storySubtitle: Schema.Attribute.Text;
+    storyTitle: Schema.Attribute.String;
+    teamMembers: Schema.Attribute.Component<'shared.team-member', true>;
+    teamSubtitle: Schema.Attribute.Text;
+    teamTitle: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiCareersPageCareersPage extends Struct.CollectionTypeSchema {
+  collectionName: 'careers_pages';
+  info: {
+    description: '';
+    displayName: 'Careers Page';
+    pluralName: 'careers-pages';
+    singularName: 'careers-page';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    content: Schema.Attribute.RichText;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    heroImage: Schema.Attribute.Media<'images'>;
+    heroSubtitle: Schema.Attribute.Text;
+    heroTitle: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'Join Our Team'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::careers-page.careers-page'
+    > &
+      Schema.Attribute.Private;
+    metaDescription: Schema.Attribute.Text &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 160;
+      }>;
+    metaTitle: Schema.Attribute.String &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 60;
+      }>;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiHomepageHomepage extends Struct.CollectionTypeSchema {
+  collectionName: 'homepages';
+  info: {
+    description: 'Homepage content management';
+    displayName: 'Homepage';
+    pluralName: 'homepages';
+    singularName: 'homepage';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    faqs: Schema.Attribute.Component<'shared.faq', true>;
+    faqSubtitle: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Get answers to common questions about our process'>;
+    faqTitle: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Frequently Asked Questions'>;
+    finalCtaBadgeText: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'\u2728 Over 25,000 Happy Homeowners'>;
+    finalCtaPrimaryLink: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'/mortgage/approval/'>;
+    finalCtaPrimaryText: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Start Your Application'>;
+    finalCtaSecondaryLink: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'/mortgage/rates'>;
+    finalCtaSecondaryText: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Compare Offers'>;
+    finalCtaSubtitle: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<"Join thousands of Canadians who've trusted approvU to simplify their mortgage journey">;
+    finalCtaTitle: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Ready to find your best mortgage match?'>;
+    heroBackgroundImage: Schema.Attribute.Media<'images'>;
+    heroCtaLink: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'/mortgage/approval/'>;
+    heroCtaText: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Get Qualified in Minutes'>;
+    heroSecondaryCtaLink: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'/mortgage/rates'>;
+    heroSecondaryCtaText: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Compare Offers'>;
+    heroSubtitle: Schema.Attribute.Text;
+    heroTitle: Schema.Attribute.String;
+    howItWorksSteps: Schema.Attribute.Component<'shared.step-card', true>;
+    howItWorksSubtitle: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Three simple steps to your perfect mortgage match'>;
+    howItWorksTitle: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'How approvU Works'>;
+    lenders: Schema.Attribute.JSON;
+    lendersSubtitle: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Over 15,000 deals matched to 25+ lenders nationwide'>;
+    lendersTitle: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<"Trusted by Canada's Leading Lenders">;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::homepage.homepage'
+    > &
+      Schema.Attribute.Private;
+    metaDescription: Schema.Attribute.Text;
+    metaTitle: Schema.Attribute.String;
+    publishedAt: Schema.Attribute.DateTime;
+    reviews: Schema.Attribute.Component<'shared.review', true>;
+    reviewsSubtitle: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'See what homeowners are saying about their approvU experience'>;
+    reviewsTitle: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Real Reviews from Real Clients'>;
+    services: Schema.Attribute.Component<'shared.service-card', true>;
+    servicesSubtitle: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Comprehensive mortgage solutions for every stage of homeownership'>;
+    servicesTitle: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Our Services'>;
+    trustBadges: Schema.Attribute.Component<'shared.trust-badge', true>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    whyChooseCards: Schema.Attribute.Component<'shared.feature-card', true>;
+    whyChooseSubtitle: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Experience mortgage lending reimagined'>;
+    whyChooseTitle: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Why Choose approvU'>;
+  };
+}
+
 export interface PluginContentReleasesRelease
   extends Struct.CollectionTypeSchema {
   collectionName: 'strapi_releases';
@@ -978,6 +1171,9 @@ declare module '@strapi/strapi' {
       'admin::transfer-token': AdminTransferToken;
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
+      'api::about.about': ApiAboutAbout;
+      'api::careers-page.careers-page': ApiCareersPageCareersPage;
+      'api::homepage.homepage': ApiHomepageHomepage;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;
