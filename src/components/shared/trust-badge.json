@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_shared_trust_badges",
+  "info": {
+    "displayName": "Trust Badge",
+    "description": "Trust badge/certification"
+  },
+  "options": {},
+  "attributes": {
+    "badgeTitle": {
+      "type": "string"
+    },
+    "badgeIcon": {
+      "type": "string"
+    }
+  }
+}

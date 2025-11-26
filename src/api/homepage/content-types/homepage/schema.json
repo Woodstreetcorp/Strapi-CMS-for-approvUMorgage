@@ -1,0 +1,159 @@
+{
+  "kind": "collectionType",
+  "collectionName": "homepages",
+  "info": {
+    "singularName": "homepage",
+    "pluralName": "homepages",
+    "displayName": "Homepage",
+    "description": "Homepage content management"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "heroTitle": {
+      "type": "string"
+    },
+    "heroSubtitle": {
+      "type": "text"
+    },
+    "heroCtaText": {
+      "type": "string",
+      "default": "Get Qualified in Minutes"
+    },
+    "heroCtaLink": {
+      "type": "string",
+      "default": "/mortgage/approval/"
+    },
+    "heroSecondaryCtaText": {
+      "type": "string",
+      "default": "Compare Offers"
+    },
+    "heroSecondaryCtaLink": {
+      "type": "string",
+      "default": "/mortgage/rates"
+    },
+    "heroBackgroundImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "howItWorksTitle": {
+      "type": "string",
+      "default": "How approvU Works"
+    },
+    "howItWorksSubtitle": {
+      "type": "string",
+      "default": "Three simple steps to your perfect mortgage match"
+    },
+    "howItWorksSteps": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.step-card"
+    },
+    "whyChooseTitle": {
+      "type": "string",
+      "default": "Why Choose approvU"
+    },
+    "whyChooseSubtitle": {
+      "type": "string",
+      "default": "Experience mortgage lending reimagined"
+    },
+    "whyChooseCards": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.feature-card"
+    },
+    "servicesTitle": {
+      "type": "string",
+      "default": "Our Services"
+    },
+    "servicesSubtitle": {
+      "type": "string",
+      "default": "Comprehensive mortgage solutions for every stage of homeownership"
+    },
+    "services": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.service-card"
+    },
+    "reviewsTitle": {
+      "type": "string",
+      "default": "Real Reviews from Real Clients"
+    },
+    "reviewsSubtitle": {
+      "type": "string",
+      "default": "See what homeowners are saying about their approvU experience"
+    },
+    "reviews": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.review"
+    },
+    "trustBadges": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.trust-badge"
+    },
+    "lendersTitle": {
+      "type": "string",
+      "default": "Trusted by Canada's Leading Lenders"
+    },
+    "lendersSubtitle": {
+      "type": "string",
+      "default": "Over 15,000 deals matched to 25+ lenders nationwide"
+    },
+    "lenders": {
+      "type": "json"
+    },
+    "faqTitle": {
+      "type": "string",
+      "default": "Frequently Asked Questions"
+    },
+    "faqSubtitle": {
+      "type": "string",
+      "default": "Get answers to common questions about our process"
+    },
+    "faqs": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.faq"
+    },
+    "finalCtaBadgeText": {
+      "type": "string",
+      "default": "✨ Over 25,000 Happy Homeowners"
+    },
+    "finalCtaTitle": {
+      "type": "string",
+      "default": "Ready to find your best mortgage match?"
+    },
+    "finalCtaSubtitle": {
+      "type": "string",
+      "default": "Join thousands of Canadians who've trusted approvU to simplify their mortgage journey"
+    },
+    "finalCtaPrimaryText": {
+      "type": "string",
+      "default": "Start Your Application"
+    },
+    "finalCtaPrimaryLink": {
+      "type": "string",
+      "default": "/mortgage/approval/"
+    },
+    "finalCtaSecondaryText": {
+      "type": "string",
+      "default": "Compare Offers"
+    },
+    "finalCtaSecondaryLink": {
+      "type": "string",
+      "default": "/mortgage/rates"
+    },
+    "metaTitle": {
+      "type": "string"
+    },
+    "metaDescription": {
+      "type": "text"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_shared_reviews",
+  "info": {
+    "displayName": "Review",
+    "description": "Customer review/testimonial"
+  },
+  "options": {},
+  "attributes": {
+    "reviewRating": {
+      "type": "integer",
+      "default": 5,
+      "min": 1,
+      "max": 5
+    },
+    "reviewText": {
+      "type": "text"
+    },
+    "reviewAuthor": {
+      "type": "string"
+    },
+    "reviewLocation": {
+      "type": "string"
+    }
+  }
+}

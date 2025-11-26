@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_shared_service_cards",
+  "info": {
+    "displayName": "Service Card",
+    "description": "Service offering card"
+  },
+  "options": {},
+  "attributes": {
+    "serviceTitle": {
+      "type": "string"
+    },
+    "serviceDescription": {
+      "type": "text"
+    },
+    "serviceIcon": {
+      "type": "string"
+    },
+    "serviceFeatures": {
+      "type": "json"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_shared_feature_cards",
+  "info": {
+    "displayName": "Feature Card",
+    "description": "Why choose feature card"
+  },
+  "options": {},
+  "attributes": {
+    "cardTitle": {
+      "type": "string"
+    },
+    "cardDescription": {
+      "type": "text"
+    },
+    "cardIcon": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_shared_step_cards",
+  "info": {
+    "displayName": "Step Card",
+    "description": "How it works step card"
+  },
+  "options": {},
+  "attributes": {
+    "stepNumber": {
+      "type": "integer"
+    },
+    "stepTitle": {
+      "type": "string"
+    },
+    "stepDescription": {
+      "type": "text"
+    },
+    "stepIcon": {
+      "type": "string"
+    }
+  }
+}
