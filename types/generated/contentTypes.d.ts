@@ -660,6 +660,64 @@ export interface ApiHomepageHomepage extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiMortgagePageMortgagePage
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'mortgage_pages';
+  info: {
+    description: 'Flexible content type for all mortgage solution pages';
+    displayName: 'Mortgage Page';
+    pluralName: 'mortgage-pages';
+    singularName: 'mortgage-page';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    additionalContent: Schema.Attribute.RichText;
+    benefits: Schema.Attribute.Component<'mortgage.benefit', true>;
+    breadcrumbs: Schema.Attribute.JSON;
+    category: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Mortgage Solutions'>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    creditRanges: Schema.Attribute.Component<'mortgage.credit-range', true>;
+    ctaButtonLink: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'/mortgage/approval'>;
+    ctaButtonText: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Apply Now'>;
+    ctaSubtitle: Schema.Attribute.Text &
+      Schema.Attribute.DefaultTo<'Get your free mortgage assessment today'>;
+    ctaTitle: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Ready to Get Started?'>;
+    excerpt: Schema.Attribute.Text & Schema.Attribute.Required;
+    faqs: Schema.Attribute.Component<'mortgage.faq-item', true>;
+    heroSubtitle: Schema.Attribute.Text;
+    heroTitle: Schema.Attribute.String & Schema.Attribute.Required;
+    introduction: Schema.Attribute.RichText;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::mortgage-page.mortgage-page'
+    > &
+      Schema.Attribute.Private;
+    metaDescription: Schema.Attribute.Text;
+    metaTitle: Schema.Attribute.String;
+    publishedAt: Schema.Attribute.DateTime;
+    relatedPages: Schema.Attribute.JSON;
+    requirements: Schema.Attribute.Component<'mortgage.requirement', true>;
+    showCTA: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
+    steps: Schema.Attribute.Component<'mortgage.step', true>;
+    tags: Schema.Attribute.JSON;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    warningBoxes: Schema.Attribute.Component<'mortgage.warning-box', true>;
+  };
+}
+
 export interface PluginContentReleasesRelease
   extends Struct.CollectionTypeSchema {
   collectionName: 'strapi_releases';
@@ -1174,6 +1232,7 @@ declare module '@strapi/strapi' {
       'api::about.about': ApiAboutAbout;
       'api::careers-page.careers-page': ApiCareersPageCareersPage;
       'api::homepage.homepage': ApiHomepageHomepage;
+      'api::mortgage-page.mortgage-page': ApiMortgagePageMortgagePage;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;

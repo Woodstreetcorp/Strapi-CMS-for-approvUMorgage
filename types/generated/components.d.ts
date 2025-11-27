@@ -1,5 +1,90 @@
 import type { Schema, Struct } from '@strapi/strapi';
 
+export interface MortgageBenefit extends Struct.ComponentSchema {
+  collectionName: 'components_mortgage_benefits';
+  info: {
+    description: 'A benefit or feature item';
+    displayName: 'Benefit';
+  };
+  attributes: {
+    description: Schema.Attribute.Text & Schema.Attribute.Required;
+    icon: Schema.Attribute.String;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface MortgageCreditRange extends Struct.ComponentSchema {
+  collectionName: 'components_mortgage_credit_ranges';
+  info: {
+    description: 'Credit score range information';
+    displayName: 'Credit Range';
+  };
+  attributes: {
+    color: Schema.Attribute.Enumeration<
+      ['green', 'blue', 'yellow', 'orange', 'red']
+    > &
+      Schema.Attribute.DefaultTo<'blue'>;
+    description: Schema.Attribute.Text & Schema.Attribute.Required;
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+    range: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface MortgageFaqItem extends Struct.ComponentSchema {
+  collectionName: 'components_mortgage_faq_items';
+  info: {
+    description: 'Frequently asked question and answer';
+    displayName: 'FAQ Item';
+  };
+  attributes: {
+    answer: Schema.Attribute.Text & Schema.Attribute.Required;
+    question: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface MortgageRequirement extends Struct.ComponentSchema {
+  collectionName: 'components_mortgage_requirements';
+  info: {
+    description: 'A requirement or checklist item';
+    displayName: 'Requirement';
+  };
+  attributes: {
+    description: Schema.Attribute.Text & Schema.Attribute.Required;
+    isRequired: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface MortgageStep extends Struct.ComponentSchema {
+  collectionName: 'components_mortgage_steps';
+  info: {
+    description: 'A step in a process or guide';
+    displayName: 'Step';
+  };
+  attributes: {
+    description: Schema.Attribute.Text & Schema.Attribute.Required;
+    icon: Schema.Attribute.String;
+    number: Schema.Attribute.String & Schema.Attribute.Required;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface MortgageWarningBox extends Struct.ComponentSchema {
+  collectionName: 'components_mortgage_warning_boxes';
+  info: {
+    description: 'Alert or warning message box';
+    displayName: 'Warning Box';
+  };
+  attributes: {
+    message: Schema.Attribute.Text & Schema.Attribute.Required;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    type: Schema.Attribute.Enumeration<
+      ['info', 'warning', 'success', 'error']
+    > &
+      Schema.Attribute.DefaultTo<'warning'>;
+  };
+}
+
 export interface SharedComplianceBadge extends Struct.ComponentSchema {
   collectionName: 'components_shared_compliance_badges';
   info: {
@@ -155,6 +240,12 @@ export interface SharedTrustBadge extends Struct.ComponentSchema {
 declare module '@strapi/strapi' {
   export module Public {
     export interface ComponentSchemas {
+      'mortgage.benefit': MortgageBenefit;
+      'mortgage.credit-range': MortgageCreditRange;
+      'mortgage.faq-item': MortgageFaqItem;
+      'mortgage.requirement': MortgageRequirement;
+      'mortgage.step': MortgageStep;
+      'mortgage.warning-box': MortgageWarningBox;
       'shared.compliance-badge': SharedComplianceBadge;
       'shared.differentiator-card': SharedDifferentiatorCard;
       'shared.faq': SharedFaq;
