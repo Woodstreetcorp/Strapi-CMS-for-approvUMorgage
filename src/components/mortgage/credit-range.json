@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_mortgage_credit_ranges",
+  "info": {
+    "displayName": "Credit Range",
+    "description": "Credit score range information"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "range": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "color": {
+      "type": "enumeration",
+      "enum": ["green", "blue", "yellow", "orange", "red"],
+      "default": "blue"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_mortgage_requirements",
+  "info": {
+    "displayName": "Requirement",
+    "description": "A requirement or checklist item"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "isRequired": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

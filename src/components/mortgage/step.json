@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_mortgage_steps",
+  "info": {
+    "displayName": "Step",
+    "description": "A step in a process or guide"
+  },
+  "options": {},
+  "attributes": {
+    "number": {
+      "type": "string",
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "icon": {
+      "type": "string"
+    }
+  }
+}

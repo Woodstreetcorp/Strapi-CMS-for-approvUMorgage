@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_mortgage_benefits",
+  "info": {
+    "displayName": "Benefit",
+    "description": "A benefit or feature item"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "description": {
+      "type": "text",
+      "required": true
+    },
+    "icon": {
+      "type": "string"
+    }
+  }
+}

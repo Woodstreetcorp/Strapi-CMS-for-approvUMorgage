@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_mortgage_warning_boxes",
+  "info": {
+    "displayName": "Warning Box",
+    "description": "Alert or warning message box"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "message": {
+      "type": "text",
+      "required": true
+    },
+    "type": {
+      "type": "enumeration",
+      "enum": ["info", "warning", "success", "error"],
+      "default": "warning"
+    }
+  }
+}
